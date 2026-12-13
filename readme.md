@@ -25,7 +25,7 @@ pnpm build
 Output goes to `dist/`. The package exports a single JS entry point and a CSS stylesheet:
 
 ```ts
-import { KADButton } from '@kad-products/sofrito';
+import { Button } from '@kad-products/sofrito';
 import '@kad-products/sofrito/styles.css';
 ```
 

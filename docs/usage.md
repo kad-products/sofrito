@@ -13,7 +13,7 @@ Sofrito requires React 19 as a peer dependency.
 Import components by name from the package root, and import the stylesheet once at your app's entry point:
 
 ```ts
-import { KADButton, KADFormInput } from '@kad-products/sofrito';
+import { Button, FormInput } from '@kad-products/sofrito';
 import '@kad-products/sofrito/styles.css';
 ```
 
@@ -21,17 +21,17 @@ The stylesheet import must happen once — it covers all components in the libra
 
 ## Destructuring
 
-Form input components are grouped under the `KADFormInput` namespace rather than exported individually. Access them via dot notation:
+Form input components are grouped under the `FormInput` namespace rather than exported individually. Access them via dot notation:
 
 ```tsx
-<KADFormInput.Text name="email" value={email} onChange={setEmail} onBlur={validate} />
-<KADFormInput.Select options={options} value={selected} onChange={setSelected} />
+<FormInput.Text name="email" value={email} onChange={setEmail} onBlur={validate} />
+<FormInput.Select options={options} value={selected} onChange={setSelected} />
 ```
 
 You can also destructure from the namespace if you prefer:
 
 ```tsx
-const { Text, Select } = KADFormInput;
+const { Text, Select } = FormInput;
 ```
 
 ## `use client`
@@ -73,12 +73,12 @@ Higher numbers are darker (following the Radix color scale convention).
 
 ## Component types
 
-All `KADFormInput` components share a consistent onChange signature: the handler receives the extracted value directly, never a browser event.
+All `FormInput` components share a consistent onChange signature: the handler receives the extracted value directly, never a browser event.
 
 ### Text
 
 ```tsx
-<KADFormInput.Text
+<FormInput.Text
     name="username"
     value={value}
     onChange={(value: string) => {}}
@@ -89,7 +89,7 @@ All `KADFormInput` components share a consistent onChange signature: the handler
 ### Textarea
 
 ```tsx
-<KADFormInput.Textarea
+<FormInput.Textarea
     name="bio"
     value={value}
     onChange={(value: string) => {}}
@@ -102,7 +102,7 @@ All `KADFormInput` components share a consistent onChange signature: the handler
 Value is always a `string` — the raw content of the input. Parse it when you need a numeric value.
 
 ```tsx
-<KADFormInput.Number
+<FormInput.Number
     name="quantity"
     value={value}
     onChange={(value: string) => {}}
@@ -115,7 +115,7 @@ Value is always a `string` — the raw content of the input. Parse it when you n
 Value is an ISO date string (`YYYY-MM-DD`).
 
 ```tsx
-<KADFormInput.Date
+<FormInput.Date
     name="startDate"
     value={value}
     onChange={(value: string) => {}}
@@ -126,7 +126,7 @@ Value is an ISO date string (`YYYY-MM-DD`).
 ### Switch
 
 ```tsx
-<KADFormInput.Switch
+<FormInput.Switch
     checked={checked}
     onChange={(checked: boolean) => {}}
 />
@@ -135,7 +135,7 @@ Value is an ISO date string (`YYYY-MM-DD`).
 ### Select
 
 ```tsx
-<KADFormInput.Select
+<FormInput.Select
     options={[
         { value: 'a', label: 'Option A' },
         { value: 'b', label: 'Option B' },
@@ -148,7 +148,7 @@ Value is an ISO date string (`YYYY-MM-DD`).
 ### RadioGroup
 
 ```tsx
-<KADFormInput.RadioGroup
+<FormInput.RadioGroup
     label="Preferred contact"
     options={[
         { value: 'email', label: 'Email' },
@@ -162,7 +162,7 @@ Value is an ISO date string (`YYYY-MM-DD`).
 ### CheckboxGroup
 
 ```tsx
-<KADFormInput.CheckboxGroup
+<FormInput.CheckboxGroup
     options={[
         { value: 'mon', label: 'Monday' },
         { value: 'tue', label: 'Tuesday' },
@@ -177,7 +177,7 @@ Value is an ISO date string (`YYYY-MM-DD`).
 A dynamic list of text inputs where each entry maps to one string in the array.
 
 ```tsx
-<KADFormInput.StringArray
+<FormInput.StringArray
     name="tags"
     value={tags}
     onChange={(values: string[]) => {}}

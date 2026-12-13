@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import KADProgress from './progress';
+import Progress from './progress';
 
-const meta: Meta<typeof KADProgress> = {
-	component: KADProgress,
+const meta: Meta<typeof Progress> = {
+	component: Progress,
 	parameters: {
 		layout: 'centered',
 	},
@@ -10,7 +10,7 @@ const meta: Meta<typeof KADProgress> = {
 
 export default meta;
 
-type Story = StoryObj<typeof KADProgress>;
+type Story = StoryObj<typeof Progress>;
 
 export const QuarterDone: Story = {
 	args: {

@@ -1,16 +1,16 @@
 'use client';
 import { HamburgerMenuIcon } from '@radix-ui/react-icons';
 import { DropdownMenu } from 'radix-ui';
-import type { KADLinkItem, Permission } from '@/types';
-import KADLink from '../link/link';
+import type { Permission } from '@/types';
+import Link, { type LinkItem } from '../link/link';
 import styleClasses from './pop-menu.module.css';
 
-export type KADPopMenuProps = {
-	items: KADLinkItem[];
+export type PopMenuProps = {
+	items: LinkItem[];
 	userPermissions: Permission[];
 };
 
-export default function KADPopMenu({ items, userPermissions }: KADPopMenuProps): React.ReactNode {
+export default function PopMenu({ items, userPermissions }: PopMenuProps): React.ReactNode {
 	const permittedItems = items.filter(i => i.requiredPermission && userPermissions?.includes(i.requiredPermission));
 
 	if (permittedItems.length === 0) return null;
@@ -26,7 +26,7 @@ export default function KADPopMenu({ items, userPermissions }: KADPopMenuProps):
 				<DropdownMenu.Content className={styleClasses.kadPopMenuContent}>
 					{permittedItems.map(a => (
 						<DropdownMenu.Item key={a.href} className={styleClasses.kadPopMenuItem} asChild>
-							<KADLink userPermissions={userPermissions} {...a} />
+							<Link userPermissions={userPermissions} {...a} />
 						</DropdownMenu.Item>
 					))}
 				</DropdownMenu.Content>

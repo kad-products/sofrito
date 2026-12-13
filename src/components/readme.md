@@ -16,7 +16,7 @@ src/components/
     button.ct.test.tsx-snapshots/   ← generated, committed to git
 ```
 
-No `kad-` prefix on filenames — the prefix belongs only on the exported React identifier.
+No prefix on filenames or exported identifiers — component names are plain PascalCase.
 
 ---
 
@@ -24,12 +24,12 @@ No `kad-` prefix on filenames — the prefix belongs only on the exported React 
 
 ### Directive and exports
 
-Every component file starts with the Next.js `'use client'` directive. Components are `export default function` with a `KAD`-prefixed PascalCase name:
+Every component file starts with the Next.js `'use client'` directive. Components are `export default function` with a plain PascalCase name:
 
 ```tsx
 'use client';
 
-export default function KADButton({ ... }: KADButtonProps): React.ReactNode {
+export default function Button({ ... }: ButtonProps): React.ReactNode {
   ...
 }
 ```
@@ -39,7 +39,7 @@ export default function KADButton({ ... }: KADButtonProps): React.ReactNode {
 Define props as a named `type` export in the same file:
 
 ```tsx
-export type KADButtonProps = {
+export type ButtonProps = {
   label: string;
   onClick?: () => void;
 };
@@ -48,7 +48,7 @@ export type KADButtonProps = {
 For components that wrap a native HTML element, spread its native attributes with `React.ComponentPropsWithoutRef`:
 
 ```tsx
-export type KADButtonProps = React.ComponentPropsWithoutRef<'button'> & {
+export type ButtonProps = React.ComponentPropsWithoutRef<'button'> & {
   label: string;
 };
 ```
@@ -62,14 +62,25 @@ Always annotate the return type explicitly as `React.ReactNode`. Biome enforces 
 Use `import type` for all type-only imports (`verbatimModuleSyntax` is enabled):
 
 ```tsx
-import type { KADTableColumn } from '@/types';
+import type { TableColumn } from '@/types';
 ```
 
 No `React` import is needed — the `react-jsx` transform is configured in `tsconfig.json`.
 
-### Shared types
+### Type ownership
 
-Types used across multiple components live in `src/types.ts` and are accessed via the `@/types` alias.
+Each component file owns the types it introduces. Prop types and data shapes that belong to a component live in that component's file, even if other components import them.
+
+```tsx
+// link/link.tsx — owns LinkItem because it describes a link's data shape
+export type LinkItem = React.ComponentPropsWithoutRef<'a'> & { ... };
+export type LinkProps = LinkItem & { ... };
+
+// card/card.tsx — imports LinkItem from its owner
+import Link, { type LinkItem } from '../link/link';
+```
+
+`src/types.ts` is reserved for genuine cross-cutting primitives that don't belong to any single component — currently just `Permission`. When in doubt: ask "which component would I open to understand this type?" — that's where it lives.
 
 ---
 
@@ -147,17 +158,17 @@ import '@kad-products/sofrito/styles.css';
 
 ```tsx
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import KADFoo from './foo';
+import Foo from './foo';
 
-const meta: Meta<typeof KADFoo> = {
-  component: KADFoo,
+const meta: Meta<typeof Foo> = {
+  component: Foo,
   parameters: {
     layout: 'centered',
   },
 };
 export default meta;
 
-type Story = StoryObj<typeof KADFoo>;
+type Story = StoryObj<typeof Foo>;
 ```
 
 Key rules:
@@ -183,7 +194,7 @@ Use a `render` function with `useState` when the component needs internal state:
 export const Default: Story = {
   render: () => {
     const [items, setItems] = useState(DEFAULT_ITEMS);
-    return <KADSortableList items={items} onChange={setItems} />;
+    return <SortableList items={items} onChange={setItems} />;
   },
 };
 ```
@@ -232,12 +243,11 @@ Snapshots are committed to git in `[name].ct.test.tsx-snapshots/`. Run and updat
 Add the new component and any exported types to `src/index.ts`:
 
 ```ts
-'use client';
-import KADFoo from './components/foo/foo';
+import Foo from './components/foo/foo';
 // ... other imports
 
-export type { KADFooProps } from './components/foo/foo';
-export { KADFoo, /* ... */ };
+export type { FooProps } from './components/foo/foo';
+export { Foo, /* ... */ };
 ```
 
 Default imports are re-exported as named exports. Types are re-exported with `export type`.

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import KADButton from './button';
+import Button from './button';
 
-const meta: Meta<typeof KADButton> = {
-	component: KADButton,
+const meta: Meta<typeof Button> = {
+	component: Button,
 	parameters: {
 		layout: 'centered',
 	},
@@ -10,7 +10,7 @@ const meta: Meta<typeof KADButton> = {
 
 export default meta;
 
-type Story = StoryObj<typeof KADButton>;
+type Story = StoryObj<typeof Button>;
 
 export const Default: Story = {
 	args: {

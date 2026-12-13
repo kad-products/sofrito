@@ -2,12 +2,12 @@
 import type { JSX } from 'react';
 import styleClasses from './button.module.css';
 
-export type KADButtonType = {
+export type ButtonProps = {
 	isSubmitting?: boolean;
 	label?: JSX.Element | string;
 } & React.ComponentPropsWithoutRef<'button'>;
 
-export default function KADButton({ isSubmitting, label, children, ...other }: KADButtonType): React.ReactNode {
+export default function Button({ isSubmitting, label, children, ...other }: ButtonProps): React.ReactNode {
 	return (
 		<button type="submit" disabled={isSubmitting} {...other} className={styleClasses.kadButton}>
 			{label ?? children}

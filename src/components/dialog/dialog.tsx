@@ -1,32 +1,34 @@
 'use client';
 import { Cross2Icon } from '@radix-ui/react-icons';
-import { Dialog } from 'radix-ui';
+import { Dialog as RadixDialog } from 'radix-ui';
 import styleClasses from './dialog.module.css';
 
-export type KADDialogProps = {
+export type DialogProps = {
 	trigger: React.ReactNode;
 	title: string;
 	description?: string;
 	children: React.ReactNode;
 };
 
-export default function KADDialog({ trigger, title, description, children }: KADDialogProps): React.ReactNode {
+export default function Dialog({ trigger, title, description, children }: DialogProps): React.ReactNode {
 	return (
-		<Dialog.Root>
-			<Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
-			<Dialog.Portal>
-				<Dialog.Overlay className={styleClasses.kadDialogOverlay} />
-				<Dialog.Content className={styleClasses.kadDialogContent}>
-					<Dialog.Title className={styleClasses.kadDialogTitle}>{title}</Dialog.Title>
-					{description && <Dialog.Description className={styleClasses.kadDialogDescription}>{description}</Dialog.Description>}
+		<RadixDialog.Root>
+			<RadixDialog.Trigger asChild>{trigger}</RadixDialog.Trigger>
+			<RadixDialog.Portal>
+				<RadixDialog.Overlay className={styleClasses.kadDialogOverlay} />
+				<RadixDialog.Content className={styleClasses.kadDialogContent}>
+					<RadixDialog.Title className={styleClasses.kadDialogTitle}>{title}</RadixDialog.Title>
+					{description && (
+						<RadixDialog.Description className={styleClasses.kadDialogDescription}>{description}</RadixDialog.Description>
+					)}
 					{children}
-					<Dialog.Close asChild>
+					<RadixDialog.Close asChild>
 						<button type="button" className={styleClasses.kadDialogClose} aria-label="Close">
 							<Cross2Icon />
 						</button>
-					</Dialog.Close>
-				</Dialog.Content>
-			</Dialog.Portal>
-		</Dialog.Root>
+					</RadixDialog.Close>
+				</RadixDialog.Content>
+			</RadixDialog.Portal>
+		</RadixDialog.Root>
 	);
 }

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import KADDialog from './dialog';
+import Dialog from './dialog';
 
-const meta: Meta<typeof KADDialog> = {
-	component: KADDialog,
+const meta: Meta<typeof Dialog> = {
+	component: Dialog,
 	parameters: {
 		layout: 'centered',
 	},
@@ -10,7 +10,7 @@ const meta: Meta<typeof KADDialog> = {
 
 export default meta;
 
-type Story = StoryObj<typeof KADDialog>;
+type Story = StoryObj<typeof Dialog>;
 
 export const Default: Story = {
 	args: {

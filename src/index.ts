@@ -1,32 +1,21 @@
-import KADAvatar from './components/avatar/avatar';
-import KADButton from './components/button/button';
-import KADCard from './components/card/card';
-import KADDialog from './components/dialog/dialog';
-import * as KADFormInput from './components/form-input';
-import KADLink from './components/link/link';
-import KADPagination from './components/pagination/pagination';
-import KADPopMenu from './components/pop-menu/pop-menu';
-import KADProgress from './components/progress/progress';
-import KADSortableList from './components/sortable-list/sortable-list';
-import KADTable from './components/table/table';
+import Avatar from './components/avatar/avatar';
+import Button from './components/button/button';
+import Card from './components/card/card';
+import Dialog from './components/dialog/dialog';
+import * as FormInput from './components/form-input';
+import Link from './components/link/link';
+import Pagination from './components/pagination/pagination';
+import PopMenu from './components/pop-menu/pop-menu';
+import Progress from './components/progress/progress';
+import SortableList from './components/sortable-list/sortable-list';
+import Table from './components/table/table';
 
-export type { KADCardProps } from './components/card/card';
-export type { KADDialogProps } from './components/dialog/dialog';
-export type { KADLinkProps } from './components/link/link';
-export type { KADPaginationProps } from './components/pagination/pagination';
-export type { KADPopMenuProps } from './components/pop-menu/pop-menu';
-export type { KADProgressProps } from './components/progress/progress';
-export type { KADLinkItem, KADTableAction, KADTableColumn, Permission } from './types';
-export {
-	KADAvatar,
-	KADButton,
-	KADCard,
-	KADDialog,
-	KADFormInput,
-	KADLink,
-	KADPagination,
-	KADPopMenu,
-	KADProgress,
-	KADSortableList,
-	KADTable,
-};
+export type { CardProps } from './components/card/card';
+export type { DialogProps } from './components/dialog/dialog';
+export type { LinkItem, LinkProps } from './components/link/link';
+export type { PaginationProps } from './components/pagination/pagination';
+export type { PopMenuProps } from './components/pop-menu/pop-menu';
+export type { ProgressProps } from './components/progress/progress';
+export type { TableAction, TableColumn } from './components/table/table';
+export type { Permission } from './types';
+export { Avatar, Button, Card, Dialog, FormInput, Link, Pagination, PopMenu, Progress, SortableList, Table };

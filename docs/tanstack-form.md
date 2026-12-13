@@ -49,13 +49,13 @@ Each wrapper calls `useFieldContext` to get the field state and binds it to the 
 ```tsx
 // src/form-fields.tsx
 'use client';
-import { KADFormInput } from '@kad-products/sofrito';
+import { FormInput } from '@kad-products/sofrito';
 import { useFieldContext } from './form';
 
 export function TextInput({ label }: { label: string }) {
     const field = useFieldContext<string>();
     return (
-        <KADFormInput.Text
+        <FormInput.Text
             name={field.name}
             value={field.state.value}
             onChange={field.handleChange}
@@ -67,7 +67,7 @@ export function TextInput({ label }: { label: string }) {
 export function NumberInput({ label }: { label: string }) {
     const field = useFieldContext<string>();
     return (
-        <KADFormInput.Number
+        <FormInput.Number
             name={field.name}
             value={field.state.value}
             onChange={field.handleChange}
@@ -79,7 +79,7 @@ export function NumberInput({ label }: { label: string }) {
 export function DateInput({ label }: { label: string }) {
     const field = useFieldContext<string>();
     return (
-        <KADFormInput.Date
+        <FormInput.Date
             name={field.name}
             value={field.state.value}
             onChange={field.handleChange}
@@ -91,7 +91,7 @@ export function DateInput({ label }: { label: string }) {
 export function TextareaInput({ label }: { label: string }) {
     const field = useFieldContext<string>();
     return (
-        <KADFormInput.Textarea
+        <FormInput.Textarea
             name={field.name}
             value={field.state.value}
             onChange={field.handleChange}
@@ -103,7 +103,7 @@ export function TextareaInput({ label }: { label: string }) {
 export function SwitchInput({ label }: { label: string }) {
     const field = useFieldContext<boolean>();
     return (
-        <KADFormInput.Switch
+        <FormInput.Switch
             checked={field.state.value}
             onChange={value => {
                 field.handleChange(value);
@@ -122,7 +122,7 @@ export function SelectInput({
 }) {
     const field = useFieldContext<string>();
     return (
-        <KADFormInput.Select
+        <FormInput.Select
             options={options}
             value={field.state.value}
             onChange={value => {
@@ -142,7 +142,7 @@ export function RadioGroupInput({
 }) {
     const field = useFieldContext<string>();
     return (
-        <KADFormInput.RadioGroup
+        <FormInput.RadioGroup
             label={label}
             options={options}
             value={field.state.value}
@@ -163,7 +163,7 @@ export function CheckboxGroupInput({
 }) {
     const field = useFieldContext<string[]>();
     return (
-        <KADFormInput.CheckboxGroup
+        <FormInput.CheckboxGroup
             options={options}
             value={field.state.value}
             onChange={values => {
@@ -177,7 +177,7 @@ export function CheckboxGroupInput({
 export function StringArrayInput({ label }: { label: string }) {
     const field = useFieldContext<string[]>();
     return (
-        <KADFormInput.StringArray
+        <FormInput.StringArray
             name={field.name}
             value={field.state.value}
             onChange={field.handleChange}
