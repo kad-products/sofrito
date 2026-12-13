@@ -46,7 +46,7 @@ export default defineConfig({
 		rollupOptions: {
 			// Don't bundle react or Radix into the output — they're resolved
 			// from the consuming project's / this package's own node_modules.
-			external: ['react', 'react-dom', 'react/jsx-runtime', 'radix-ui'],
+			external: ['react', 'react-dom', 'react/jsx-runtime', 'radix-ui', '@radix-ui/themes', '@radix-ui/react-icons'],
 			output: {
 				preserveModules: true,
 				preserveModulesRoot: 'src',

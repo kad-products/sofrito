@@ -2,6 +2,8 @@ import { composeStories } from '@storybook/react';
 import { StrictMode } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
+import ThemeProvider from '../../src/components/theme-provider/theme-provider';
+import '@radix-ui/themes/styles.css';
 import '../../src/styles/global.css';
 
 const storiesFiles = import.meta.glob('../../src/**/*.stories.{tsx,jsx}');
@@ -34,7 +36,9 @@ win.mount = async ({ story, props }) => {
 	flushSync(() =>
 		root!.render(
 			<StrictMode>
-				<Story {...props} />
+				<ThemeProvider>
+					<Story {...props} />
+				</ThemeProvider>
 			</StrictMode>,
 		),
 	);

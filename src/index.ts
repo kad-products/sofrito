@@ -1,3 +1,5 @@
+import '@radix-ui/themes/styles.css';
+import './styles/global.css';
 import Avatar from './components/avatar/avatar';
 import Button from './components/button/button';
 import Card from './components/card/card';
@@ -9,7 +11,9 @@ import PopMenu from './components/pop-menu/pop-menu';
 import Progress from './components/progress/progress';
 import SortableList from './components/sortable-list/sortable-list';
 import Table from './components/table/table';
+import ThemeProvider from './components/theme-provider/theme-provider';
 
+export * from '@radix-ui/react-icons';
 export type { CardProps } from './components/card/card';
 export type { DialogProps } from './components/dialog/dialog';
 export type { LinkItem, LinkProps } from './components/link/link';
@@ -17,5 +21,6 @@ export type { PaginationProps } from './components/pagination/pagination';
 export type { PopMenuProps } from './components/pop-menu/pop-menu';
 export type { ProgressProps } from './components/progress/progress';
 export type { TableAction, TableColumn } from './components/table/table';
+export type { ThemeProviderProps } from './components/theme-provider/theme-provider';
 export type { Permission } from './types';
-export { Avatar, Button, Card, Dialog, FormInput, Link, Pagination, PopMenu, Progress, SortableList, Table };
+export { Avatar, Button, Card, Dialog, FormInput, Link, Pagination, PopMenu, Progress, SortableList, Table, ThemeProvider };

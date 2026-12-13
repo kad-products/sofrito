@@ -52,24 +52,22 @@ Components use scoped CSS modules internally, so there are no global class name 
 
 ### Design tokens
 
-The stylesheet exposes CSS custom properties you can reference in your own styles:
+The stylesheet bundles `@radix-ui/themes/styles.css`, which provides the full Radix color palette at `:root` and semantic tokens scoped within the `ThemeProvider` wrapper:
 
 ```css
-/* Neutral scale */
---mauve-1 through --mauve-12
+/* Semantic — available inside ThemeProvider, respond to theme props */
+--accent-1 through --accent-12   /* primary/brand color, set by accentColor prop */
+--gray-1 through --gray-12       /* neutral scale, set by grayColor prop */
 
-/* Primary (violet) */
+/* Static palette — available anywhere, full Radix color scales */
 --violet-1 through --violet-12
---accent-1 through --accent-12  /* alias for violet */
-
-/* Error / destructive */
+--mauve-1 through --mauve-12
 --red-1 through --red-12
-
-/* Black alphas */
---black-a1 through --black-a9
+--black-a1 through --black-a12
+/* ...and all other Radix color scales */
 ```
 
-Higher numbers are darker (following the Radix color scale convention).
+Prefer `--accent-*` and `--gray-*` in component styles — they adapt when the theme changes. Use named scales (`--violet-*`, `--red-*`) only for colors that should not respond to theming.
 
 ## Component types
 

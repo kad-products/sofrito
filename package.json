@@ -26,6 +26,7 @@
 		"ci:lint": "pnpm biome:check && pnpm knip:check && pnpm prettier:check && pnpm types:check",
 		"ci:tests": "pnpm build && pnpm vitest run --project=conventions && pnpm playwright:run",
 		"dev": "storybook dev -p 6006",
+		"dev:link": "vite build --watch",
 		"knip:check": "knip",
 		"knip:fix": "knip --fix",
 		"playwright:run": "playwright test",
@@ -56,6 +57,7 @@
 		"@dnd-kit/sortable": "^10.0.0",
 		"@dnd-kit/utilities": "^3.2.2",
 		"@radix-ui/react-icons": "^1.3.2",
+		"@radix-ui/themes": "^3.3.0",
 		"classnames": "^2.5.1",
 		"radix-ui": "^1.1.0"
 	},
