@@ -1,0 +1,90 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Getting Started" />
+
+# Getting Started
+
+Sofrito is a React component library built on [Radix UI](https://www.radix-ui.com/). It requires React 19.
+
+## Installation
+
+```sh
+pnpm add @kad-products/sofrito
+```
+
+## Setup
+
+### 1. Import the stylesheet
+
+Import the stylesheet once at your app's entry point. It includes all component styles and the full Radix Themes token system.
+
+```ts
+import '@kad-products/sofrito/styles.css';
+```
+
+### 2. Wrap your app in ThemeProvider
+
+`ThemeProvider` establishes the Radix Themes context that all Sofrito components depend on for their design tokens. Without it, components will render without color or spacing tokens.
+
+```tsx
+import { ThemeProvider } from '@kad-products/sofrito';
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      {/* your app */}
+    </ThemeProvider>
+  );
+}
+```
+
+`ThemeProvider` ships with Sofrito's defaults (`accentColor="blue"`, `grayColor="sand"`, `radius="large"`, `scaling="95%"`). Override any of them to match your product's theme:
+
+```tsx
+<ThemeProvider accentColor="violet" grayColor="slate" radius="medium">
+  {/* your app */}
+</ThemeProvider>
+```
+
+All [Radix Themes `Theme` props](https://www.radix-ui.com/themes/docs/components/theme) are accepted and forwarded.
+
+## Usage
+
+Import components by name from the package root:
+
+```tsx
+import { Button, Card, FormInput } from '@kad-products/sofrito';
+```
+
+Form input components are grouped under the `FormInput` namespace:
+
+```tsx
+<FormInput.Text name="email" value={email} onChange={setEmail} onBlur={validate} />
+<FormInput.Select options={options} value={selected} onChange={setSelected} />
+```
+
+## React Server Components
+
+Every Sofrito component is marked `'use client'`. In a Next.js App Router app you do not need to add `'use client'` to your own component just because it renders a Sofrito component — the boundary is already established by the library.
+
+## Local development with pnpm link
+
+When iterating on Sofrito locally while consuming it in another project, use `dev:link` to watch and rebuild on changes:
+
+```sh
+# In the sofrito repo
+pnpm dev:link
+
+# In the consuming project
+pnpm link /path/to/sofrito
+```
+
+Add `optimizeDeps.exclude` to the consuming project's `vite.config.ts` to prevent Vite from pre-bundling the linked package:
+
+```ts
+export default defineConfig({
+  optimizeDeps: {
+    exclude: ['@kad-products/sofrito'],
+  },
+});
+```
