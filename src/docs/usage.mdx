@@ -1,0 +1,215 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Usage" />
+
+# Using Sofrito
+
+## Installation
+
+```sh
+pnpm add @kad-products/sofrito
+```
+
+Sofrito requires React 19 as a peer dependency.
+
+## Setup
+
+Import the stylesheet once at your app's entry point, and wrap
+your app in `ThemeProvider` to establish the Radix Themes
+context that components depend on:
+
+```tsx
+import '@kad-products/sofrito/styles.css';
+import { ThemeProvider } from '@kad-products/sofrito';
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      {/* your app */}
+    </ThemeProvider>
+  );
+}
+```
+
+See [Getting Started](?path=/docs/getting-started--docs) for
+ThemeProvider customization options and local dev setup.
+
+## Importing
+
+Import components by name from the package root:
+
+```ts
+import { Button, FormInput } from '@kad-products/sofrito';
+```
+
+## FormInput namespace
+
+Form input components are grouped under the `FormInput`
+namespace rather than exported individually. Access them via
+dot notation:
+
+```tsx
+<FormInput.Text
+  name="email"
+  value={email}
+  onChange={setEmail}
+  onBlur={validate}
+/>
+<FormInput.Select
+  options={options}
+  value={selected}
+  onChange={setSelected}
+/>
+```
+
+You can also destructure from the namespace if you prefer:
+
+```tsx
+const { Text, Select } = FormInput;
+```
+
+## `use client`
+
+Every Sofrito component is marked `'use client'` at the file
+level. In a Next.js App Router app you do not need to add
+`'use client'` to your own component just because it renders
+a Sofrito component — the directive is already present in the
+library.
+
+## Design tokens
+
+The stylesheet bundles `@radix-ui/themes/styles.css`, which
+provides the full Radix color palette at `:root` and semantic
+tokens scoped within `ThemeProvider`:
+
+```css
+/* Semantic — inside ThemeProvider, respond to theme props */
+--accent-1 through --accent-12
+--gray-1 through --gray-12
+
+/* Static palette — available anywhere */
+--violet-1 through --violet-12
+--red-1 through --red-12
+--black-a1 through --black-a12
+```
+
+Prefer `--accent-*` and `--gray-*` in component styles —
+they adapt when the theme changes.
+
+## FormInput component API
+
+All `FormInput` components share a consistent `onChange`
+signature: the handler receives the extracted value directly,
+never a browser event.
+
+### Text
+
+```tsx
+<FormInput.Text
+  name="username"
+  value={value}
+  onChange={(value: string) => {}}
+  onBlur={() => {}}
+/>
+```
+
+### Textarea
+
+```tsx
+<FormInput.Textarea
+  name="bio"
+  value={value}
+  onChange={(value: string) => {}}
+  onBlur={() => {}}
+/>
+```
+
+### Number
+
+Value is always a `string` — the raw input content. Parse it
+when you need a numeric value.
+
+```tsx
+<FormInput.Number
+  name="quantity"
+  value={value}
+  onChange={(value: string) => {}}
+  onBlur={() => {}}
+/>
+```
+
+### Date
+
+Value is an ISO date string (`YYYY-MM-DD`).
+
+```tsx
+<FormInput.Date
+  name="startDate"
+  value={value}
+  onChange={(value: string) => {}}
+  onBlur={() => {}}
+/>
+```
+
+### Switch
+
+```tsx
+<FormInput.Switch
+  checked={checked}
+  onChange={(checked: boolean) => {}}
+/>
+```
+
+### Select
+
+```tsx
+<FormInput.Select
+  options={[
+    { value: 'a', label: 'Option A' },
+    { value: 'b', label: 'Option B' },
+  ]}
+  value={value}
+  onChange={(value: string) => {}}
+/>
+```
+
+### RadioGroup
+
+```tsx
+<FormInput.RadioGroup
+  label="Preferred contact"
+  options={[
+    { value: 'email', label: 'Email' },
+    { value: 'phone', label: 'Phone' },
+  ]}
+  value={value}
+  onChange={(value: string) => {}}
+/>
+```
+
+### CheckboxGroup
+
+```tsx
+<FormInput.CheckboxGroup
+  options={[
+    { value: 'mon', label: 'Monday' },
+    { value: 'tue', label: 'Tuesday' },
+  ]}
+  value={selected}
+  onChange={(values: string[]) => {}}
+/>
+```
+
+### StringArray
+
+A dynamic list of text inputs where each entry maps to one
+string in the array.
+
+```tsx
+<FormInput.StringArray
+  name="tags"
+  value={tags}
+  onChange={(values: string[]) => {}}
+  onBlur={() => {}}
+/>
+```

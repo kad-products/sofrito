@@ -40,8 +40,8 @@ Define props as a named `type` export in the same file:
 
 ```tsx
 export type ButtonProps = {
-  label: string;
-  onClick?: () => void;
+	label: string;
+	onClick?: () => void;
 };
 ```
 
@@ -49,7 +49,7 @@ For components that wrap a native HTML element, spread its native attributes wit
 
 ```tsx
 export type ButtonProps = React.ComponentPropsWithoutRef<'button'> & {
-  label: string;
+	label: string;
 };
 ```
 
@@ -93,12 +93,12 @@ CSS classes use kebab-case prefixed with `kad-`:
 ```css
 /* button/button.module.css */
 .kad-button {
-  background: var(--accent-8);
-  color: white;
+	background: var(--accent-8);
+	color: white;
 }
 
 .kad-button:disabled {
-  opacity: 0.5;
+	opacity: 0.5;
 }
 ```
 
@@ -107,7 +107,7 @@ Because `vite.config.ts` sets `localsConvention: 'camelCaseOnly'`, kebab-case cl
 ```tsx
 import styleClasses from './button.module.css';
 
-<button className={styleClasses.kadButton} />
+<button className={styleClasses.kadButton} />;
 ```
 
 ### Conditional classes
@@ -127,20 +127,20 @@ className={classNames(styleClasses.kadAvatarRoot, classNameRoot)}
 
 Colors and scales come from CSS custom properties defined in `src/styles/global.css`. Never use raw hex or rgb values in component CSS.
 
-| Scale | Purpose |
-|---|---|
-| `--mauve-1` … `--mauve-12` | Neutral grays (slight purple tint) |
-| `--violet-1` … `--violet-12` | Primary brand color |
+| Scale                        | Purpose                                       |
+| ---------------------------- | --------------------------------------------- |
+| `--mauve-1` … `--mauve-12`   | Neutral grays (slight purple tint)            |
+| `--violet-1` … `--violet-12` | Primary brand color                           |
 | `--accent-1` … `--accent-12` | Alias for violet — prefer these in components |
-| `--black-a1` … `--black-a4` | Black alpha overlays (5–20% opacity) |
+| `--black-a1` … `--black-a4`  | Black alpha overlays (5–20% opacity)          |
 
 ```css
 .kad-button {
-  background: var(--accent-8);
+	background: var(--accent-8);
 }
 
 .kad-button:hover {
-  background: var(--accent-9);
+	background: var(--accent-9);
 }
 ```
 
@@ -161,10 +161,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import Foo from './foo';
 
 const meta: Meta<typeof Foo> = {
-  component: Foo,
-  parameters: {
-    layout: 'centered',
-  },
+	component: Foo,
+	parameters: {
+		layout: 'centered',
+	},
 };
 export default meta;
 
@@ -172,6 +172,7 @@ type Story = StoryObj<typeof Foo>;
 ```
 
 Key rules:
+
 - Import from `@storybook/react-vite`, not `@storybook/react`
 - Always set `parameters: { layout: 'centered' }`
 - Story names are PascalCase (`Default`, `WithEditAction`, `LongContent`)
@@ -180,9 +181,9 @@ Key rules:
 
 ```tsx
 export const Default: Story = {
-  args: {
-    label: 'Click me',
-  },
+	args: {
+		label: 'Click me',
+	},
 };
 ```
 
@@ -192,10 +193,10 @@ Use a `render` function with `useState` when the component needs internal state:
 
 ```tsx
 export const Default: Story = {
-  render: () => {
-    const [items, setItems] = useState(DEFAULT_ITEMS);
-    return <SortableList items={items} onChange={setItems} />;
-  },
+	render: () => {
+		const [items, setItems] = useState(DEFAULT_ITEMS);
+		return <SortableList items={items} onChange={setItems} />;
+	},
 };
 ```
 
@@ -207,9 +208,9 @@ Use `fn()` from `storybook/test` for handler args so Storybook can observe calls
 import { fn } from 'storybook/test';
 
 export const WithDeleteAction: Story = {
-  args: {
-    onDelete: fn(),
-  },
+	args: {
+		onDelete: fn(),
+	},
 };
 ```
 
@@ -225,10 +226,10 @@ import { expect, test } from '@playwright/test';
 const stories = ['Default', 'Empty', 'WithAction'] as const;
 
 for (const name of stories) {
-  test(name, async ({ mount }) => {
-    const component = await mount(`components/foo/foo/${name}`);
-    await expect(component).toHaveScreenshot();
-  });
+	test(name, async ({ mount }) => {
+		const component = await mount(`components/foo/foo/${name}`);
+		await expect(component).toHaveScreenshot();
+	});
 }
 ```
 
@@ -247,7 +248,7 @@ import Foo from './components/foo/foo';
 // ... other imports
 
 export type { FooProps } from './components/foo/foo';
-export { Foo, /* ... */ };
+export { Foo /* ... */ };
 ```
 
 Default imports are re-exported as named exports. Types are re-exported with `export type`.

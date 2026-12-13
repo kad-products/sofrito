@@ -23,7 +23,6 @@ jobs:
         'dist/'
         'playwright-report/'
 
-
   plan-github-setup:
     uses: kad-products/platform/.github/workflows/plan-open-tofu.yaml@main
     with:
@@ -34,4 +33,4 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    secrets: inherit    
+    secrets: inherit
