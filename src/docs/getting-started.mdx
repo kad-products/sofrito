@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Getting Started
 
-Sofrito is a React component library built on [Radix UI](https://www.radix-ui.com/). It requires React 19.
+Sofrito is a React component library built on [Radix UI](https://www.radix-ui.com/). It requires React 19. You should _not_ need to install any Radix packages directly as Sofrito handles those pieces.
 
 ## Installation
 
@@ -16,7 +16,7 @@ pnpm add @kad-products/sofrito
 
 ### 1. Import the stylesheet
 
-Import the stylesheet once at your app's entry point. It includes all component styles and the full Radix Themes token system.
+Import the stylesheet once at your app's entry point, root document file, or main CSS file. It includes all component styles and the full Radix Themes token system.
 
 ```ts
 import '@kad-products/sofrito/styles.css';
@@ -27,6 +27,7 @@ import '@kad-products/sofrito/styles.css';
 `ThemeProvider` establishes the Radix Themes context that all Sofrito components depend on for their design tokens. Without it, components will render without color or spacing tokens.
 
 ```tsx
+// src/layouts/*.ts
 import { ThemeProvider } from '@kad-products/sofrito';
 
 export default function App() {

@@ -81,7 +81,7 @@
 		"husky": "^9.1.7",
 		"knip": "^6.37.0",
 		"lint-staged": "^17.0.0",
-		"playwright": "latest",
+		"playwright": "1.63.0",
 		"prettier": "^3.8.2",
 		"prettier-plugin-packagejson": "^3.0.2",
 		"storybook": "^10.6.0",

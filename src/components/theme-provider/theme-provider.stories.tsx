@@ -1,5 +1,5 @@
+import { Button } from '@radix-ui/themes';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import Button from '../button/button';
 import ThemeProvider from './theme-provider';
 
 const meta: Meta<typeof ThemeProvider> = {
@@ -16,7 +16,7 @@ type Story = StoryObj<typeof ThemeProvider>;
 export const Default: Story = {
 	render: args => (
 		<ThemeProvider {...args}>
-			<Button label="Button inside ThemeProvider" />
+			<Button>Button inside ThemeProvider</Button>
 		</ThemeProvider>
 	),
 };
@@ -24,7 +24,7 @@ export const Default: Story = {
 export const BlueAccent: Story = {
 	render: args => (
 		<ThemeProvider {...args} accentColor="blue">
-			<Button label="Blue accent" />
+			<Button>Blue accent</Button>
 		</ThemeProvider>
 	),
 };
@@ -32,7 +32,7 @@ export const BlueAccent: Story = {
 export const GreenAccent: Story = {
 	render: args => (
 		<ThemeProvider {...args} accentColor="green">
-			<Button label="Green accent" />
+			<Button>Green accent</Button>
 		</ThemeProvider>
 	),
 };

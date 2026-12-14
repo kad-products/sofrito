@@ -1,7 +1,6 @@
 import '@radix-ui/themes/styles.css';
 import './styles/global.css';
 import Avatar from './components/avatar/avatar';
-import Button from './components/button/button';
 import Card from './components/card/card';
 import Dialog from './components/dialog/dialog';
 import * as FormInput from './components/form-input';
@@ -9,7 +8,10 @@ import Link from './components/link/link';
 import Pagination from './components/pagination/pagination';
 import PopMenu from './components/pop-menu/pop-menu';
 import Progress from './components/progress/progress';
+import { Box, Button, Flex, Text } from './components/radix-themes-rexport';
+import Select from './components/select';
 import SortableList from './components/sortable-list/sortable-list';
+import TabNav from './components/tab-nav';
 import Table from './components/table/table';
 import ThemeProvider from './components/theme-provider/theme-provider';
 
@@ -20,7 +22,26 @@ export type { LinkItem, LinkProps } from './components/link/link';
 export type { PaginationProps } from './components/pagination/pagination';
 export type { PopMenuProps } from './components/pop-menu/pop-menu';
 export type { ProgressProps } from './components/progress/progress';
+export type { ButtonProps } from './components/radix-themes-rexport';
 export type { TableAction, TableColumn } from './components/table/table';
 export type { ThemeProviderProps } from './components/theme-provider/theme-provider';
 export type { Permission } from './types';
-export { Avatar, Button, Card, Dialog, FormInput, Link, Pagination, PopMenu, Progress, SortableList, Table, ThemeProvider };
+export {
+	Avatar,
+	Box,
+	Button,
+	Card,
+	Dialog,
+	Flex,
+	FormInput,
+	Link,
+	Pagination,
+	PopMenu,
+	Progress,
+	Select,
+	SortableList,
+	Table,
+	TabNav,
+	Text,
+	ThemeProvider,
+};

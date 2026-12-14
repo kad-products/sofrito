@@ -60,6 +60,7 @@ docker run --rm \
   -v $(pwd):/work/ \
   -v /work/node_modules \
   -w /work/ \
+  -e CI=true \
   -e NODE_AUTH_TOKEN=${NODE_AUTH_TOKEN} \
   -e CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN} \
   mcr.microsoft.com/playwright:v1.63.0-noble \
