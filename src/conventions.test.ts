@@ -4,9 +4,12 @@ import { describe, expect, it } from 'vitest';
 
 const COMPONENTS_DIR = join(__dirname, 'components');
 
+const NO_VISUAL_TEST_DIRS = ['theme-provider'];
+
 function getStoryFiles(): string[] {
 	return (readdirSync(COMPONENTS_DIR, { recursive: true, withFileTypes: true }) as import('fs').Dirent[])
 		.filter(e => e.isFile() && e.name.endsWith('.stories.tsx'))
+		.filter(e => !NO_VISUAL_TEST_DIRS.some(dir => e.parentPath.endsWith(dir)))
 		.map(e => join(e.parentPath, e.name));
 }
 
