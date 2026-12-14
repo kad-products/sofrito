@@ -1,14 +1,14 @@
 'use client';
 import styleClasses from './pagination.module.css';
 
-export type KADPaginationProps = {
+export type PaginationProps = {
 	currentPage: number;
 	totalCount: number;
 	perPage: number;
 	href: string;
 };
 
-export default function KADPagination({ currentPage, totalCount, perPage, href }: KADPaginationProps): React.ReactNode {
+export default function Pagination({ currentPage, totalCount, perPage, href }: PaginationProps): React.ReactNode {
 	const pages = Math.ceil(totalCount / perPage);
 	if (pages === 1) {
 		return null;

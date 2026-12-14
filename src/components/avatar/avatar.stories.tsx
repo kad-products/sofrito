@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import KADAvatar from './avatar';
+import Avatar from './avatar';
 
-const meta: Meta<typeof KADAvatar> = {
-	component: KADAvatar,
+const meta: Meta<typeof Avatar> = {
+	component: Avatar,
 	parameters: {
 		layout: 'centered',
 	},
@@ -13,7 +13,7 @@ const meta: Meta<typeof KADAvatar> = {
 
 export default meta;
 
-type Story = StoryObj<typeof KADAvatar>;
+type Story = StoryObj<typeof Avatar>;
 
 export const WithUser: Story = {
 	args: {

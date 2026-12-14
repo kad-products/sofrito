@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import KADSortableList from './sortable-list';
+import SortableList from './sortable-list';
 
-const meta: Meta<typeof KADSortableList> = {
-	component: KADSortableList,
+const meta: Meta<typeof SortableList> = {
+	component: SortableList,
 	parameters: {
 		layout: 'centered',
 	},
@@ -11,7 +11,7 @@ const meta: Meta<typeof KADSortableList> = {
 
 export default meta;
 
-type Story = StoryObj<typeof KADSortableList>;
+type Story = StoryObj<typeof SortableList>;
 
 const DEFAULT_ITEMS = [
 	{ id: '1', label: 'First item' },
@@ -25,7 +25,7 @@ export const Default: Story = {
 		const [items, setItems] = useState(DEFAULT_ITEMS);
 		return (
 			<div style={{ width: 320 }}>
-				<KADSortableList items={items} renderItem={item => <span>{item.label}</span>} onChange={setItems} />
+				<SortableList items={items} renderItem={item => <span>{item.label}</span>} onChange={setItems} />
 			</div>
 		);
 	},
@@ -42,7 +42,7 @@ export const LongContent: Story = {
 		const [items, setItems] = useState(LONG_ITEMS);
 		return (
 			<div style={{ width: 360 }}>
-				<KADSortableList items={items} renderItem={item => <span>{item.label}</span>} onChange={setItems} />
+				<SortableList items={items} renderItem={item => <span>{item.label}</span>} onChange={setItems} />
 			</div>
 		);
 	},
@@ -53,7 +53,7 @@ export const SingleItem: Story = {
 		const [items, setItems] = useState([{ id: '1', label: 'Only item' }]);
 		return (
 			<div style={{ width: 320 }}>
-				<KADSortableList items={items} renderItem={item => <span>{item.label}</span>} onChange={setItems} />
+				<SortableList items={items} renderItem={item => <span>{item.label}</span>} onChange={setItems} />
 			</div>
 		);
 	},

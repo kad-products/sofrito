@@ -1,18 +1,18 @@
 'use client';
-import { Progress } from 'radix-ui';
+import { Progress as RadixProgress } from 'radix-ui';
 import styleClasses from './progress.module.css';
 
-export type KADProgressProps = {
+export type ProgressProps = {
 	progressPcnt: number;
 };
 
-export default function KADProgress({ progressPcnt }: KADProgressProps): React.ReactNode {
+export default function Progress({ progressPcnt }: ProgressProps): React.ReactNode {
 	return (
-		<Progress.Root className={styleClasses.kadProgressRoot} value={progressPcnt}>
-			<Progress.Indicator
+		<RadixProgress.Root className={styleClasses.kadProgressRoot} value={progressPcnt}>
+			<RadixProgress.Indicator
 				className={styleClasses.kadProgressIndicator}
 				style={{ transform: `translateX(-${100 - progressPcnt}%)` }}
 			/>
-		</Progress.Root>
+		</RadixProgress.Root>
 	);
 }

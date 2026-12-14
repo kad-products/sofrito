@@ -5,7 +5,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { DragHandleDots2Icon } from '@radix-ui/react-icons';
 import styleClasses from './sortable-list.module.css';
 
-export default function KADSortableList<T extends { id: string }>({
+export default function SortableList<T extends { id: string }>({
 	items,
 	renderItem,
 	onChange,

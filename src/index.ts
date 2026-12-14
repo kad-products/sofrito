@@ -1,32 +1,47 @@
-import KADAvatar from './components/avatar/avatar';
-import KADButton from './components/button/button';
-import KADCard from './components/card/card';
-import KADDialog from './components/dialog/dialog';
-import * as KADFormInput from './components/form-input';
-import KADLink from './components/link/link';
-import KADPagination from './components/pagination/pagination';
-import KADPopMenu from './components/pop-menu/pop-menu';
-import KADProgress from './components/progress/progress';
-import KADSortableList from './components/sortable-list/sortable-list';
-import KADTable from './components/table/table';
+import '@radix-ui/themes/styles.css';
+import './styles/global.css';
+import Avatar from './components/avatar/avatar';
+import Card from './components/card/card';
+import Dialog from './components/dialog/dialog';
+import * as FormInput from './components/form-input';
+import Link from './components/link/link';
+import Pagination from './components/pagination/pagination';
+import PopMenu from './components/pop-menu/pop-menu';
+import Progress from './components/progress/progress';
+import { Box, Button, Flex, Text } from './components/radix-themes-rexport';
+import Select from './components/select';
+import SortableList from './components/sortable-list/sortable-list';
+import TabNav from './components/tab-nav';
+import Table from './components/table/table';
+import ThemeProvider from './components/theme-provider/theme-provider';
 
-export type { KADCardProps } from './components/card/card';
-export type { KADDialogProps } from './components/dialog/dialog';
-export type { KADLinkProps } from './components/link/link';
-export type { KADPaginationProps } from './components/pagination/pagination';
-export type { KADPopMenuProps } from './components/pop-menu/pop-menu';
-export type { KADProgressProps } from './components/progress/progress';
-export type { KADLinkItem, KADTableAction, KADTableColumn, Permission } from './types';
+export * from '@radix-ui/react-icons';
+export type { CardProps } from './components/card/card';
+export type { DialogProps } from './components/dialog/dialog';
+export type { LinkItem, LinkProps } from './components/link/link';
+export type { PaginationProps } from './components/pagination/pagination';
+export type { PopMenuProps } from './components/pop-menu/pop-menu';
+export type { ProgressProps } from './components/progress/progress';
+export type { ButtonProps } from './components/radix-themes-rexport';
+export type { TableAction, TableColumn } from './components/table/table';
+export type { ThemeProviderProps } from './components/theme-provider/theme-provider';
+export type { Permission } from './types';
 export {
-	KADAvatar,
-	KADButton,
-	KADCard,
-	KADDialog,
-	KADFormInput,
-	KADLink,
-	KADPagination,
-	KADPopMenu,
-	KADProgress,
-	KADSortableList,
-	KADTable,
+	Avatar,
+	Box,
+	Button,
+	Card,
+	Dialog,
+	Flex,
+	FormInput,
+	Link,
+	Pagination,
+	PopMenu,
+	Progress,
+	Select,
+	SortableList,
+	Table,
+	TabNav,
+	Text,
+	ThemeProvider,
 };

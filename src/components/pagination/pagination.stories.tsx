@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import KADPagination from './pagination';
+import Pagination from './pagination';
 
-const meta: Meta<typeof KADPagination> = {
-	component: KADPagination,
+const meta: Meta<typeof Pagination> = {
+	component: Pagination,
 	parameters: {
 		layout: 'centered',
 	},
@@ -10,7 +10,7 @@ const meta: Meta<typeof KADPagination> = {
 
 export default meta;
 
-type Story = StoryObj<typeof KADPagination>;
+type Story = StoryObj<typeof Pagination>;
 
 export const Default: Story = {
 	args: {

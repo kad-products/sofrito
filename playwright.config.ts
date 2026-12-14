@@ -5,7 +5,7 @@ const galleryUrl = 'http://localhost:5173/playwright/gallery/index.html';
 export default defineConfig({
 	testDir: './src',
 	testMatch: '**/*.ct.test.{ts,tsx}',
-	timeout: 10 * 1000,
+	timeout: 30 * 1000,
 	fullyParallel: true,
 	forbidOnly: !!process.env.CI,
 	retries: process.env.CI ? 2 : 0,

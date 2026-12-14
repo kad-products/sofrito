@@ -46,6 +46,12 @@
 	},
 	"overrides": [
 		{
+			"includes": ["**/*.mdx"],
+			"formatter": {
+				"lineWidth": 80
+			}
+		},
+		{
 			"includes": [
 				"**/__tests__/**",
 				"tests/**",

@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import KADTable from './table';
+import Table from './table';
 
-const meta: Meta<typeof KADTable> = {
-	component: KADTable,
+const meta: Meta<typeof Table> = {
+	component: Table,
 	parameters: {
 		layout: 'centered',
 	},
@@ -11,7 +11,7 @@ const meta: Meta<typeof KADTable> = {
 
 export default meta;
 
-type Story = StoryObj<typeof KADTable>;
+type Story = StoryObj<typeof Table>;
 
 const columns = [
 	{ key: 'name', label: 'Name' },

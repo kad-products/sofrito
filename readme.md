@@ -25,7 +25,7 @@ pnpm build
 Output goes to `dist/`. The package exports a single JS entry point and a CSS stylesheet:
 
 ```ts
-import { KADButton } from '@kad-products/sofrito';
+import { Button } from '@kad-products/sofrito';
 import '@kad-products/sofrito/styles.css';
 ```
 
@@ -60,6 +60,7 @@ docker run --rm \
   -v $(pwd):/work/ \
   -v /work/node_modules \
   -w /work/ \
+  -e CI=true \
   -e NODE_AUTH_TOKEN=${NODE_AUTH_TOKEN} \
   -e CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN} \
   mcr.microsoft.com/playwright:v1.63.0-noble \

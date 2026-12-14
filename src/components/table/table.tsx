@@ -1,15 +1,35 @@
 'use client';
-import type { KADTableColumn, Permission } from '@/types';
-
+import type { Permission } from '@/types';
 import styleClasses from './table.module.css';
 
-export default function KADTable<T extends Record<string, unknown>>({
+export type TableAction =
+	| {
+			type: 'link';
+			label: string;
+			hrefProp?: string;
+			requiredPermission?: Permission;
+	  }
+	| {
+			type: 'button';
+			label: string;
+			requiredPermission?: Permission;
+			handler?: (id: string, row: Record<string, unknown>) => void;
+	  };
+
+export type TableColumn = {
+	key: string;
+	label: string;
+	render?: (val: string, row: Record<string, unknown>) => React.ReactNode;
+	actions?: TableAction[];
+};
+
+export default function Table<T extends Record<string, unknown>>({
 	columns,
 	data,
 	rowIndex = 'id',
 	userPermissions,
 }: {
-	columns: KADTableColumn[];
+	columns: TableColumn[];
 	data: T[];
 	rowIndex?: keyof T;
 	userPermissions: Permission[];

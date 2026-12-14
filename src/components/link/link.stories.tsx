@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import KADLink from './link';
+import Link from './link';
 
-const meta: Meta<typeof KADLink> = {
-	component: KADLink,
+const meta: Meta<typeof Link> = {
+	component: Link,
 	parameters: {
 		layout: 'centered',
 	},
@@ -10,7 +10,7 @@ const meta: Meta<typeof KADLink> = {
 
 export default meta;
 
-type Story = StoryObj<typeof KADLink>;
+type Story = StoryObj<typeof Link>;
 
 export const Visible: Story = {
 	args: {

@@ -2,7 +2,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: var(--mauve-3);
+	background: var(--gray-3);
 	a,
 	span {
 		display: block;
@@ -20,7 +20,7 @@
 		}
 	}
 	span {
-		color: var(--mauve-11);
+		color: var(--gray-11);
 		font-weight: 600;
 		text-decoration: underline;
 	}

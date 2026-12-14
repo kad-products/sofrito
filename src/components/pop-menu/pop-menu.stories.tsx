@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import KADPopMenu from './pop-menu';
+import PopMenu from './pop-menu';
 
-const meta: Meta<typeof KADPopMenu> = {
-	component: KADPopMenu,
+const meta: Meta<typeof PopMenu> = {
+	component: PopMenu,
 	parameters: {
 		layout: 'centered',
 	},
@@ -10,7 +10,7 @@ const meta: Meta<typeof KADPopMenu> = {
 
 export default meta;
 
-type Story = StoryObj<typeof KADPopMenu>;
+type Story = StoryObj<typeof PopMenu>;
 
 const allItems = [
 	{ href: '/recipes/1', label: 'View', requiredPermission: '__controls:read' },

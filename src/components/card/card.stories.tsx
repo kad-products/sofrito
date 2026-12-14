@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import KADCard from './card';
+import Card from './card';
 
-const meta: Meta<typeof KADCard> = {
-	component: KADCard,
+const meta: Meta<typeof Card> = {
+	component: Card,
 	parameters: {
 		layout: 'centered',
 	},
@@ -10,7 +10,7 @@ const meta: Meta<typeof KADCard> = {
 
 export default meta;
 
-type Story = StoryObj<typeof KADCard>;
+type Story = StoryObj<typeof Card>;
 
 export const Default: Story = {
 	args: {

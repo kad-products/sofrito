@@ -1,17 +1,17 @@
 'use client';
-import type { KADLinkItem, Permission } from '@/types';
-import KADLink from '../link/link';
+import type { Permission } from '@/types';
+import Link, { type LinkItem } from '../link/link';
 import styleClasses from './card.module.css';
 
-export type KADCardProps = {
+export type CardProps = {
 	title: string;
 	body?: string | React.ReactNode;
 	html?: string;
-	actions?: KADLinkItem[];
+	actions?: LinkItem[];
 	userPermissions?: Permission[];
 };
 
-export default function KADCard({ title, body, html, actions, userPermissions }: KADCardProps): React.ReactNode {
+export default function Card({ title, body, html, actions, userPermissions }: CardProps): React.ReactNode {
 	return (
 		<div className={styleClasses.kadCard}>
 			<div className={styleClasses.kadCardTitle}>{title}</div>
@@ -20,7 +20,7 @@ export default function KADCard({ title, body, html, actions, userPermissions }:
 			{html && <div className={styleClasses.kadCardHtml} dangerouslySetInnerHTML={{ __html: html }} />}
 			<div className={styleClasses.kadCardActions}>
 				{actions?.map(a => (
-					<KADLink key={a.href} userPermissions={userPermissions ?? []} {...a} />
+					<Link key={a.href} userPermissions={userPermissions ?? []} {...a} />
 				))}
 			</div>
 		</div>
