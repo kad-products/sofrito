@@ -1,3 +1,19 @@
+## [1.7.0](https://github.com/kad-products/sofrito/compare/v1.6.2...v1.7.0) (2026-12-14)
+
+### Features
+
+* add theme provider for sofrito themes ([dd04fc3](https://github.com/kad-products/sofrito/commit/dd04fc307785e501bc070dc822b68b8beb3d9d4c))
+* setup for mom-test and incorporate new components ([b3f57ad](https://github.com/kad-products/sofrito/commit/b3f57ad8f55a5340355eef4b5e5bf3d33037a755))
+
+### Bug Fixes
+
+* biome, tsc, and other fixes ([2cee099](https://github.com/kad-products/sofrito/commit/2cee099b09c963d78c50f0597e12ce6efd1d8f50))
+
+### Code Refactoring
+
+* move to grayscale in sofrito colors ([fb977cc](https://github.com/kad-products/sofrito/commit/fb977ccf2d2c77702162a048c4b35e40e0968bbb))
+* rename components to remove the KAD prefix ([ad58b59](https://github.com/kad-products/sofrito/commit/ad58b59feba70e13a635cb5ca340005f64c0a7d8))
+
 ## [1.6.2](https://github.com/kad-products/sofrito/compare/v1.6.1...v1.6.2) (2026-10-11)
 
 ### Bug Fixes
