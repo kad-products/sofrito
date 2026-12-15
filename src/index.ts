@@ -8,7 +8,7 @@ import Link from './components/link/link';
 import Pagination from './components/pagination/pagination';
 import PopMenu from './components/pop-menu/pop-menu';
 import Progress from './components/progress/progress';
-import { Box, Button, Flex, Text } from './components/radix-themes-rexport';
+import { Box, Button, Flex, Heading, Text } from './components/radix-themes-rexport';
 import Select from './components/select';
 import SortableList from './components/sortable-list/sortable-list';
 import TabNav from './components/tab-nav';
@@ -23,6 +23,7 @@ export type { PaginationProps } from './components/pagination/pagination';
 export type { PopMenuProps } from './components/pop-menu/pop-menu';
 export type { ProgressProps } from './components/progress/progress';
 export type { ButtonProps } from './components/radix-themes-rexport';
+export type { TabNavItem, TabNavProps } from './components/tab-nav';
 export type { TableAction, TableColumn } from './components/table/table';
 export type { ThemeProviderProps } from './components/theme-provider/theme-provider';
 export type { Permission } from './types';
@@ -34,6 +35,7 @@ export {
 	Dialog,
 	Flex,
 	FormInput,
+	Heading,
 	Link,
 	Pagination,
 	PopMenu,

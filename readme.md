@@ -29,6 +29,23 @@ import { Button } from '@kad-products/sofrito';
 import '@kad-products/sofrito/styles.css';
 ```
 
+### Local Linking
+
+From the **consuming project's root**:
+
+```sh
+pnpm link /path/to/shed
+```
+
+To undo it once you've published the new version
+
+```sh
+pnpm remove @kad-products/sofrito
+pnpm unlink @kad-products/sofrito
+# then reinstall to restore the published version
+pnpm add @kad-products/sofrito
+```
+
 ## Testing
 
 ### Visual tests (Playwright)
