@@ -1,3 +1,14 @@
+## [1.8.0](https://github.com/kad-products/sofrito/compare/v1.7.0...v1.8.0) (2026-12-15)
+
+### Features
+
+* pass through radix headings ([94a5d70](https://github.com/kad-products/sofrito/commit/94a5d70d912198492ac059c16d52cf2371e165d5))
+
+### Bug Fixes
+
+* more tabnav prop fixes ([7d9d6e9](https://github.com/kad-products/sofrito/commit/7d9d6e92baea58b8b3b85a3c2c47db75c06b13d3))
+* tabnav export types ([26dd5fc](https://github.com/kad-products/sofrito/commit/26dd5fc1ec1ec56efcce4830aab2c747e7ad8992))
+
 ## [1.7.0](https://github.com/kad-products/sofrito/compare/v1.6.2...v1.7.0) (2026-12-14)
 
 ### Features
