@@ -1,1 +1,1 @@
-export { Box, Button, type ButtonProps, Flex, Text } from '@radix-ui/themes';
+export { Box, Button, type ButtonProps, Flex, Heading, Text } from '@radix-ui/themes';

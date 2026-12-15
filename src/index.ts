@@ -8,7 +8,7 @@ import Link from './components/link/link';
 import Pagination from './components/pagination/pagination';
 import PopMenu from './components/pop-menu/pop-menu';
 import Progress from './components/progress/progress';
-import { Box, Button, Flex, Text } from './components/radix-themes-rexport';
+import { Box, Button, Flex, Heading, Text } from './components/radix-themes-rexport';
 import Select from './components/select';
 import SortableList from './components/sortable-list/sortable-list';
 import TabNav from './components/tab-nav';
@@ -35,6 +35,7 @@ export {
 	Dialog,
 	Flex,
 	FormInput,
+	Heading,
 	Link,
 	Pagination,
 	PopMenu,
