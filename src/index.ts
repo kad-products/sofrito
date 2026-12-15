@@ -23,6 +23,7 @@ export type { PaginationProps } from './components/pagination/pagination';
 export type { PopMenuProps } from './components/pop-menu/pop-menu';
 export type { ProgressProps } from './components/progress/progress';
 export type { ButtonProps } from './components/radix-themes-rexport';
+export type { TabNavItem, TabNavProps } from './components/tab-nav';
 export type { TableAction, TableColumn } from './components/table/table';
 export type { ThemeProviderProps } from './components/theme-provider/theme-provider';
 export type { Permission } from './types';

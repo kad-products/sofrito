@@ -1,12 +1,13 @@
 import { TabNav as RadixTabNav } from '@radix-ui/themes';
 
+export type TabNavItem = {
+	key: string;
+	href: string;
+	label: string;
+};
 export type TabNavProps = {
 	currentNavItem?: string;
-	navItems: {
-		key: string;
-		href: string;
-		label: string;
-	}[];
+	navItems: TabNavItem[];
 };
 
 export default function TabNav({ navItems, currentNavItem }: TabNavProps): React.ReactNode {
