@@ -1,24 +1,48 @@
 'use client';
+import classnames from 'classnames';
+import type React from 'react';
 import type { Permission } from '@/types';
 import Link, { type LinkItem } from '../link/link';
 import styleClasses from './card.module.css';
 
 export type CardProps = {
+	// content props
 	title: string;
 	body?: string | React.ReactNode;
-	html?: string;
+	children: React.ReactNode;
+	// action props
 	actions?: LinkItem[];
 	userPermissions?: Permission[];
+	// styling props
+	alignment?: string;
+	className?: string;
+	style?: React.CSSProperties;
 };
 
-export default function Card({ title, body, html, actions, userPermissions }: CardProps): React.ReactNode {
+export default function Card({
+	title,
+	body,
+	children,
+	actions,
+	userPermissions,
+	alignment,
+	className,
+	style,
+}: CardProps): React.ReactNode {
+	const bodyContent = body ?? children;
 	return (
-		<div className={styleClasses.kadCard}>
-			<div className={styleClasses.kadCardTitle}>{title}</div>
-			{body && <div className={styleClasses.kadCardBody}>{body}</div>}
-			{/* biome-ignore lint/security/noDangerouslySetInnerHtml: content from markdown requires this */}
-			{html && <div className={styleClasses.kadCardHtml} dangerouslySetInnerHTML={{ __html: html }} />}
-			<div className={styleClasses.kadCardActions}>
+		<div
+			className={classnames(
+				styleClasses.kadCard,
+				'sofrito-card',
+				alignment === 'vertical' && styleClasses.dsCardVertical,
+				className,
+			)}
+			style={style}
+		>
+			<div className={classnames(styleClasses.kadCardTitle, 'sofrito-card-title')}>{title}</div>
+			{bodyContent && <div className={classnames(styleClasses.kadCardBody, 'sofrito-card-body')}>{bodyContent}</div>}
+			<div className={classnames(styleClasses.kadCardActions, 'sofrito-card-actions')}>
 				{actions?.map(a => (
 					<Link key={a.href} userPermissions={userPermissions ?? []} {...a} />
 				))}
