@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/kad-products/sofrito/compare/v1.8.0...v1.9.0) (2026-12-20)
+
+### Features
+
+* re-export a few primitives for harvest ([55897e1](https://github.com/kad-products/sofrito/commit/55897e1bf2844063b81475f8e2b58c2a4a8863b9))
+
 ## [1.8.0](https://github.com/kad-products/sofrito/compare/v1.7.0...v1.8.0) (2026-12-15)
 
 ### Features
