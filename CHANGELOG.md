@@ -1,3 +1,9 @@
+## [1.10.0](https://github.com/kad-products/sofrito/compare/v1.9.0...v1.10.0) (2026-12-20)
+
+### Features
+
+* card now accepts children and classes but no more html ([6c40227](https://github.com/kad-products/sofrito/commit/6c40227aeab236bdce0b49104c429bc917d65997))
+
 ## [1.9.0](https://github.com/kad-products/sofrito/compare/v1.8.0...v1.9.0) (2026-12-20)
 
 ### Features
