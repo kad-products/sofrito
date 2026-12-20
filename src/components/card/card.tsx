@@ -42,11 +42,13 @@ export default function Card({
 		>
 			<div className={classnames(styleClasses.kadCardTitle, 'sofrito-card-title')}>{title}</div>
 			{bodyContent && <div className={classnames(styleClasses.kadCardBody, 'sofrito-card-body')}>{bodyContent}</div>}
-			<div className={classnames(styleClasses.kadCardActions, 'sofrito-card-actions')}>
-				{actions?.map(a => (
-					<Link key={a.href} userPermissions={userPermissions ?? []} {...a} />
-				))}
-			</div>
+			{actions && (
+				<div className={classnames(styleClasses.kadCardActions, 'sofrito-card-actions')}>
+					{actions?.map(a => (
+						<Link key={a.href} userPermissions={userPermissions ?? []} {...a} />
+					))}
+				</div>
+			)}
 		</div>
 	);
 }

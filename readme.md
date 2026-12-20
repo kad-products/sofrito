@@ -42,7 +42,6 @@ To undo it once you've published the new version
 ```sh
 pnpm remove @kad-products/sofrito
 pnpm unlink @kad-products/sofrito
-# then reinstall to restore the published version
 pnpm add @kad-products/sofrito
 ```
 
