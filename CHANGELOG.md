@@ -1,3 +1,9 @@
+## [1.10.1](https://github.com/kad-products/sofrito/compare/v1.10.0...v1.10.1) (2026-12-20)
+
+### Bug Fixes
+
+* **card:** if no actios are provided hide entire div ([0ed7b56](https://github.com/kad-products/sofrito/commit/0ed7b565d9bc1cb62cab29c94cf8f521b645818f))
+
 ## [1.10.0](https://github.com/kad-products/sofrito/compare/v1.9.0...v1.10.0) (2026-12-20)
 
 ### Features
