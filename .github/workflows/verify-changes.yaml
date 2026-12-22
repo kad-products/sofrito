@@ -19,6 +19,7 @@ jobs:
       packages: read
     secrets: inherit
     with:
+      container-image: mcr.microsoft.com/playwright:v1.66.1-noble
       artifact-paths: |
         'dist/'
         'playwright-report/'
