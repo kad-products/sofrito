@@ -1,3 +1,9 @@
+## [1.12.0](https://github.com/kad-products/sofrito/compare/v1.11.0...v1.12.0) (2026-12-22)
+
+### Features
+
+* align table actions with harvest usage ([805f752](https://github.com/kad-products/sofrito/commit/805f752a6584adfb0617ea666b05a9af7824f8f8))
+
 ## [1.11.0](https://github.com/kad-products/sofrito/compare/v1.10.1...v1.11.0) (2026-12-21)
 
 ### Features
