@@ -1,20 +1,23 @@
 'use client';
+import type { ButtonProps } from '@radix-ui/themes';
 import type { Permission } from '@/types';
+import type { LinkItem } from '../link/link';
 import styleClasses from './table.module.css';
 
 export type TableAction =
-	| {
+	| ({
+			actionKey: string;
 			type: 'link';
-			label: string;
 			hrefProp?: string;
 			requiredPermission?: Permission;
-	  }
-	| {
+	  } & Omit<LinkItem, 'href'>)
+	| ({
+			actionKey: string;
 			type: 'button';
-			label: string;
+			label: React.ReactNode;
 			requiredPermission?: Permission;
 			handler?: (id: string, row: Record<string, unknown>) => void;
-	  };
+	  } & ButtonProps);
 
 export type TableColumn = {
 	key: string;
@@ -64,7 +67,7 @@ export default function Table<T extends Record<string, unknown>>({
 											}
 											return (
 												<button
-													key={a.label}
+													key={a.key}
 													type="button"
 													onClick={(): void => {
 														a.handler?.(String(d[c.key]), d);

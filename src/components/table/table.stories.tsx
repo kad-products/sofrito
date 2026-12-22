@@ -50,6 +50,7 @@ export const WithEditAction: Story = {
 				label: 'Actions',
 				actions: [
 					{
+						actionKey: 'edit-link',
 						type: 'link' as const,
 						hrefProp: 'editUrl',
 						label: 'Edit',
@@ -72,6 +73,7 @@ export const WithButtonAction: Story = {
 				label: 'Actions',
 				actions: [
 					{
+						actionKey: 'delete-button',
 						type: 'button' as const,
 						label: 'Delete',
 						requiredPermission: 'recipes:delete',
@@ -94,6 +96,7 @@ export const ActionsHidden: Story = {
 				label: 'Actions',
 				actions: [
 					{
+						actionKey: 'edit-link',
 						type: 'link' as const,
 						hrefProp: 'editUrl',
 						label: 'Edit',
