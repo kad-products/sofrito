@@ -1,3 +1,9 @@
+## [1.11.0](https://github.com/kad-products/sofrito/compare/v1.10.1...v1.11.0) (2026-12-21)
+
+### Features
+
+* **badge:** initial export from radix ([47515e7](https://github.com/kad-products/sofrito/commit/47515e76046352bacfa4678b62696937d4e965f5))
+
 ## [1.10.1](https://github.com/kad-products/sofrito/compare/v1.10.0...v1.10.1) (2026-12-20)
 
 ### Bug Fixes

@@ -9,7 +9,7 @@ import Pagination from './components/pagination/pagination';
 import PopMenu from './components/pop-menu/pop-menu';
 import Progress from './components/progress/progress';
 import { DropdownMenu, Form } from './components/radix-primitives-rexport';
-import { Box, Button, Flex, Heading, Text } from './components/radix-themes-rexport';
+import { Badge, Box, Button, Flex, Heading, Text } from './components/radix-themes-rexport';
 import Select from './components/select';
 import SortableList from './components/sortable-list/sortable-list';
 import TabNav from './components/tab-nav';
@@ -30,6 +30,7 @@ export type { ThemeProviderProps } from './components/theme-provider/theme-provi
 export type { Permission } from './types';
 export {
 	Avatar,
+	Badge,
 	Box,
 	Button,
 	Card,
