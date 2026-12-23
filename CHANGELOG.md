@@ -1,3 +1,9 @@
+## [1.13.1](https://github.com/kad-products/sofrito/compare/v1.13.0...v1.13.1) (2026-12-23)
+
+### Bug Fixes
+
+* storybook lock and knip fix ([71e1cc6](https://github.com/kad-products/sofrito/commit/71e1cc614cc9996bad673e950794c4f14067e6f6))
+
 ## [1.13.0](https://github.com/kad-products/sofrito/compare/v1.12.0...v1.13.0) (2026-12-23)
 
 ### Features
