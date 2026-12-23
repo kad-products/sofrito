@@ -1,3 +1,13 @@
+## [1.13.0](https://github.com/kad-products/sofrito/compare/v1.12.0...v1.13.0) (2026-12-23)
+
+### Features
+
+* move to radix theme table ([b633d09](https://github.com/kad-products/sofrito/commit/b633d095d6d95ae4b2ed194df89c68c33b40a813))
+
+### Bug Fixes
+
+* lint-staged config file ([5b6fe1d](https://github.com/kad-products/sofrito/commit/5b6fe1dd942330a169194d0799eac33d01ccca83))
+
 ## [1.12.0](https://github.com/kad-products/sofrito/compare/v1.11.0...v1.12.0) (2026-12-22)
 
 ### Features
