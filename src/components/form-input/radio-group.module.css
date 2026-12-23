@@ -1,10 +1,10 @@
-.kad-radio-group-root {
+.radio-group-root {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
 }
 
-.kad-radio-group-item {
+.radio-group-item {
 	background-color: white;
 	width: 25px;
 	height: 25px;
@@ -18,7 +18,7 @@
 	}
 }
 
-.kad-radio-group-indicator {
+.radio-group-indicator {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -35,7 +35,7 @@
 	}
 }
 
-.kad-radio-group-label {
+.radio-group-label {
 	color: var(--gray-12);
 	font-size: 15px;
 	line-height: 1;

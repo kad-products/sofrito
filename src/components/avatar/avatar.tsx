@@ -12,15 +12,24 @@ export type User = {
 export default function Avatar({ user, classNameRoot }: { user?: User; classNameRoot: string }): React.ReactNode {
 	if (!user) {
 		return (
-			<RadixAvatar.Root className={classNames(styleClasses.kadAvatarRoot, classNameRoot)}>
-				<AvatarIcon className={styleClasses.kadAvatarNoUser} />
+			<RadixAvatar.Root className={classNames(styleClasses.avatarRoot, 'sofrito-avatar', classNameRoot)}>
+				<AvatarIcon className={classNames(styleClasses.avatarNoUser, 'sofrito-avatar-no-user')} />
 			</RadixAvatar.Root>
 		);
 	}
 	return (
-		<RadixAvatar.Root className={classNames(styleClasses.kadAvatarRoot, classNameRoot)}>
-			{user.avatarUrl && <RadixAvatar.Image className={styleClasses.kadAvatarImage} src={user.avatarUrl} alt={user.username} />}
-			<RadixAvatar.Fallback className={styleClasses.kadAvatarFallback} delayMs={user.avatarUrl ? 600 : 0}>
+		<RadixAvatar.Root className={classNames(styleClasses.avatarRoot, 'sofrito-avatar', classNameRoot)}>
+			{user.avatarUrl && (
+				<RadixAvatar.Image
+					className={classNames(styleClasses.avatarImage, 'sofrito-avatar-image')}
+					src={user.avatarUrl}
+					alt={user.username}
+				/>
+			)}
+			<RadixAvatar.Fallback
+				className={classNames(styleClasses.avatarFallback, 'sofrito-avatar-fallback')}
+				delayMs={user.avatarUrl ? 600 : 0}
+			>
 				{user.username.charAt(0).toUpperCase()}
 			</RadixAvatar.Fallback>
 		</RadixAvatar.Root>

@@ -1,4 +1,4 @@
-.kad-avatar-root {
+.avatar-root {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -11,14 +11,14 @@
 	background-color: var(--black-a3);
 }
 
-.kad-avatar-image {
+.avatar-image {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 	border-radius: inherit;
 }
 
-.kad-avatar-fallback {
+.avatar-fallback {
 	width: 100%;
 	height: 100%;
 	display: flex;
@@ -31,7 +31,7 @@
 	font-weight: 500;
 }
 
-.kad-avatar-no-user {
+.avatar-no-user {
 	width: 100%;
 	height: 100%;
 	display: flex;

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const stories = ['Default', 'PartialPermissions', 'SingleItem'] as const;
+const stories = ['Default', 'PartialPermissions', 'SingleItem', 'CustomIcon'] as const;
 
 for (const name of stories) {
 	test(name, async ({ mount }) => {

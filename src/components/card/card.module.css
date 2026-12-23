@@ -1,24 +1,20 @@
-.kad-card {
+.card {
 	border-radius: 0.25rem;
 	border: 1px solid var(--gray-7);
 	margin: 1rem;
 }
 
-.kad-card-title {
+.card-title {
 	background: var(--gray-3);
 	border-radius: 0.25rem 0.25rem 0 0;
 	padding: 0.25rem;
 }
 
-.kad-card-body {
+.card-body {
 	padding: 0.25rem;
 }
 
-.kad-card-html {
-	padding: 0.25rem;
-}
-
-.kad-card-actions {
+.card-actions {
 	background: var(--gray-3);
 	border-radius: 0 0 0.25rem 0.25rem;
 	padding: 0.25rem;

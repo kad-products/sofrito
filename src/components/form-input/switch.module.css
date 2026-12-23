@@ -1,4 +1,4 @@
-.kad-switch-root {
+.switch-root {
 	width: 42px;
 	height: 25px;
 	background-color: var(--gray-9);
@@ -17,7 +17,7 @@
 	}
 }
 
-.kad-switch-thumb {
+.switch-thumb {
 	all: unset;
 	display: block;
 	width: 21px;

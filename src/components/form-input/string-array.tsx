@@ -1,5 +1,6 @@
 'use client';
 import { Cross2Icon, PlusIcon } from '@radix-ui/react-icons';
+import classnames from 'classnames';
 import styleClasses from './string-array.module.css';
 
 export function StringArray({
@@ -14,9 +15,9 @@ export function StringArray({
 	onChange: (value: string[]) => void;
 }): React.ReactNode {
 	return (
-		<div className={styleClasses.kadStringArray}>
+		<div className={classnames(styleClasses.stringArray, 'sofrito-string-array')}>
 			{value.map((item, idx) => (
-				<div key={item} className={styleClasses.kadStringArrayRow}>
+				<div key={item} className={classnames(styleClasses.stringArrayRow, 'sofrito-string-array-row')}>
 					<input
 						type="text"
 						name={`${name}[${idx}]`}
@@ -30,7 +31,7 @@ export function StringArray({
 					/>
 					<button
 						type="button"
-						className={styleClasses.kadStringArrayRemove}
+						className={classnames(styleClasses.stringArrayRemove, 'sofrito-string-array-remove')}
 						aria-label="Remove item"
 						onClick={() => {
 							onChange(value.filter((_, i) => i !== idx));
@@ -41,7 +42,11 @@ export function StringArray({
 					</button>
 				</div>
 			))}
-			<button type="button" className={styleClasses.kadStringArrayAdd} onClick={() => onChange([...value, ''])}>
+			<button
+				type="button"
+				className={classnames(styleClasses.stringArrayAdd, 'sofrito-string-array-add')}
+				onClick={() => onChange([...value, ''])}
+			>
 				<PlusIcon />
 				Add
 			</button>

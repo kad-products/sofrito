@@ -1,20 +1,20 @@
-.kad-string-array {
+.string-array {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
 }
 
-.kad-string-array-row {
+.string-array-row {
 	display: flex;
 	align-items: center;
 	gap: 6px;
 }
 
-.kad-string-array-row input {
+.string-array-row input {
 	flex: 1;
 }
 
-.kad-string-array-remove {
+.string-array-remove {
 	all: unset;
 	display: inline-flex;
 	align-items: center;
@@ -30,7 +30,7 @@
 	}
 }
 
-.kad-string-array-add {
+.string-array-add {
 	all: unset;
 	display: inline-flex;
 	align-items: center;

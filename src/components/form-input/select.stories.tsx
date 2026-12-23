@@ -1,3 +1,4 @@
+import { ChevronUpIcon } from '@radix-ui/react-icons';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Select } from './select';
@@ -36,6 +37,20 @@ export const Unselected: Story = {
 export const WithValue: Story = {
 	args: {
 		value: 'indian',
+	},
+};
+
+export const CustomPlaceholder: Story = {
+	args: {
+		value: '',
+		placeholder: 'Choose a cuisine...',
+	},
+};
+
+export const CustomIcon: Story = {
+	args: {
+		value: '',
+		icon: <ChevronUpIcon />,
 	},
 };
 

@@ -1,4 +1,5 @@
 'use client';
+import classnames from 'classnames';
 import styleClasses from './textarea.module.css';
 
 export function Textarea({
@@ -15,7 +16,7 @@ export function Textarea({
 	return (
 		<textarea
 			id={name}
-			className={styleClasses.kadTextarea}
+			className={classnames(styleClasses.textarea, 'sofrito-textarea')}
 			name={name}
 			value={value}
 			onBlur={onBlur}
