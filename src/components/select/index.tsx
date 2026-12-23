@@ -14,10 +14,14 @@ export default function Select({
 }): React.ReactNode {
 	return (
 		<RadixSelect.Root onValueChange={onChange} value={selectedOption}>
-			<RadixSelect.Trigger placeholder={placeholder} />
-			<RadixSelect.Content>
+			<RadixSelect.Trigger className="sofrito-select-trigger" placeholder={placeholder} />
+			<RadixSelect.Content className="sofrito-select-content">
 				{options.map(option => (
-					<RadixSelect.Item key={option.value as unknown as string} value={option.value as unknown as string}>
+					<RadixSelect.Item
+						key={option.value as unknown as string}
+						value={option.value as unknown as string}
+						className="sofrito-select-item"
+					>
 						{option.label}
 					</RadixSelect.Item>
 				))}

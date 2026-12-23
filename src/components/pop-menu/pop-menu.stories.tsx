@@ -1,3 +1,4 @@
+import { DotsHorizontalIcon } from '@radix-ui/react-icons';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import PopMenu from './pop-menu';
 
@@ -29,6 +30,14 @@ export const PartialPermissions: Story = {
 	args: {
 		items: allItems,
 		userPermissions: ['__controls:read'],
+	},
+};
+
+export const CustomIcon: Story = {
+	args: {
+		items: allItems,
+		userPermissions: ['__controls:read', 'recipes:update', 'recipes:delete'],
+		icon: <DotsHorizontalIcon />,
 	},
 };
 

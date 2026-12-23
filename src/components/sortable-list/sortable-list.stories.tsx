@@ -1,3 +1,4 @@
+import { MixerHorizontalIcon } from '@radix-ui/react-icons';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import SortableList from './sortable-list';
@@ -43,6 +44,39 @@ export const LongContent: Story = {
 		return (
 			<div style={{ width: 360 }}>
 				<SortableList items={items} renderItem={item => <span>{item.label}</span>} onChange={setItems} />
+			</div>
+		);
+	},
+};
+
+export const WithItemClassName: Story = {
+	render: () => {
+		const [items, setItems] = useState(DEFAULT_ITEMS);
+		return (
+			<div style={{ width: 320 }}>
+				<style>{'.custom-sortable-item { outline: 2px dashed #6366f1; border-radius: 4px; }'}</style>
+				<SortableList
+					items={items}
+					renderItem={item => <span>{item.label}</span>}
+					onChange={setItems}
+					itemClassName="custom-sortable-item"
+				/>
+			</div>
+		);
+	},
+};
+
+export const CustomDragHandle: Story = {
+	render: () => {
+		const [items, setItems] = useState(DEFAULT_ITEMS);
+		return (
+			<div style={{ width: 320 }}>
+				<SortableList
+					items={items}
+					renderItem={item => <span>{item.label}</span>}
+					onChange={setItems}
+					dragHandleIcon={<MixerHorizontalIcon />}
+				/>
 			</div>
 		);
 	},

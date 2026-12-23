@@ -1,10 +1,10 @@
-.kad-sortable-list {
+.sortable-list {
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
 }
 
-.kad-sortable-item {
+.sortable-item {
 	display: flex;
 	align-items: flex-start;
 	gap: 8px;
@@ -14,11 +14,11 @@
 	border-radius: 4px;
 }
 
-.kad-sortable-item-dragging {
+.sortable-item-dragging {
 	opacity: 0.5;
 }
 
-.kad-sortable-handle {
+.sortable-handle {
 	all: unset;
 	display: inline-flex;
 	align-items: center;
@@ -32,6 +32,6 @@
 	}
 }
 
-.kad-sortable-content {
+.sortable-content {
 	flex: 1;
 }
