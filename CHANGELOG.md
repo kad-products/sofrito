@@ -1,3 +1,9 @@
+## [1.14.0](https://github.com/kad-products/sofrito/compare/v1.13.1...v1.14.0) (2026-12-23)
+
+### Features
+
+* remove kad css prefix and add sofrito unhashed classes for consumer to use ([8d1bcb5](https://github.com/kad-products/sofrito/commit/8d1bcb5e8296650866c46429bc04acb2601b3bbb))
+
 ## [1.13.1](https://github.com/kad-products/sofrito/compare/v1.13.0...v1.13.1) (2026-12-23)
 
 ### Bug Fixes
