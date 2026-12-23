@@ -1,5 +1,6 @@
 'use client';
 import { Cross2Icon } from '@radix-ui/react-icons';
+import classnames from 'classnames';
 import { Dialog as RadixDialog } from 'radix-ui';
 import styleClasses from './dialog.module.css';
 
@@ -15,15 +16,17 @@ export default function Dialog({ trigger, title, description, children }: Dialog
 		<RadixDialog.Root>
 			<RadixDialog.Trigger asChild>{trigger}</RadixDialog.Trigger>
 			<RadixDialog.Portal>
-				<RadixDialog.Overlay className={styleClasses.kadDialogOverlay} />
-				<RadixDialog.Content className={styleClasses.kadDialogContent}>
-					<RadixDialog.Title className={styleClasses.kadDialogTitle}>{title}</RadixDialog.Title>
+				<RadixDialog.Overlay className={classnames(styleClasses.dialogOverlay, 'sofrito-dialog-overlay')} />
+				<RadixDialog.Content className={classnames(styleClasses.dialogContent, 'sofrito-dialog-content')}>
+					<RadixDialog.Title className={classnames(styleClasses.dialogTitle, 'sofrito-dialog-title')}>{title}</RadixDialog.Title>
 					{description && (
-						<RadixDialog.Description className={styleClasses.kadDialogDescription}>{description}</RadixDialog.Description>
+						<RadixDialog.Description className={classnames(styleClasses.dialogDescription, 'sofrito-dialog-description')}>
+							{description}
+						</RadixDialog.Description>
 					)}
 					{children}
 					<RadixDialog.Close asChild>
-						<button type="button" className={styleClasses.kadDialogClose} aria-label="Close">
+						<button type="button" className={classnames(styleClasses.dialogClose, 'sofrito-dialog-close')} aria-label="Close">
 							<Cross2Icon />
 						</button>
 					</RadixDialog.Close>
