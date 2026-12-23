@@ -1,8 +1,7 @@
 'use client';
-import type { ButtonProps } from '@radix-ui/themes';
+import { type ButtonProps, Table as RadixTable } from '@radix-ui/themes';
 import type { Permission } from '@/types';
 import type { LinkItem } from '../link/link';
-import styleClasses from './table.module.css';
 
 export type TableAction =
 	| ({
@@ -38,21 +37,21 @@ export default function Table<T extends Record<string, unknown>>({
 	userPermissions: Permission[];
 }): React.ReactNode {
 	return (
-		<table className={styleClasses.kadTable}>
-			<thead>
-				<tr>
+		<RadixTable.Root>
+			<RadixTable.Header>
+				<RadixTable.Row>
 					{columns.map(c => (
-						<th key={c.key}>{c.label}</th>
+						<RadixTable.ColumnHeaderCell key={c.key}>{c.label}</RadixTable.ColumnHeaderCell>
 					))}
-				</tr>
-			</thead>
-			<tbody>
+				</RadixTable.Row>
+			</RadixTable.Header>
+			<RadixTable.Body>
 				{data.map(d => (
-					<tr key={d[rowIndex] as string}>
+					<RadixTable.Row key={d[rowIndex] as string}>
 						{columns.map(c => {
 							if (c.actions) {
 								return (
-									<td key={c.key} className={styleClasses.kadTableActions}>
+									<RadixTable.Cell key={c.key}>
 										{c.actions.map(a => {
 											if (a.requiredPermission && !userPermissions.includes(a.requiredPermission)) {
 												return null;
@@ -77,14 +76,14 @@ export default function Table<T extends Record<string, unknown>>({
 												</button>
 											);
 										})}
-									</td>
+									</RadixTable.Cell>
 								);
 							}
-							return <td key={c.key}>{c.render ? c.render(String(d[c.key]), d) : String(d[c.key])}</td>;
+							return <RadixTable.Cell key={c.key}>{c.render ? c.render(String(d[c.key]), d) : String(d[c.key])}</RadixTable.Cell>;
 						})}
-					</tr>
+					</RadixTable.Row>
 				))}
-			</tbody>
-		</table>
+			</RadixTable.Body>
+		</RadixTable.Root>
 	);
 }

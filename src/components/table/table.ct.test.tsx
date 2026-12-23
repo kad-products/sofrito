@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test';
 
-const stories = ['Default', 'Empty', 'WithEditAction', 'WithButtonAction', 'ActionsHidden', 'WithCustomRender'] as const;
+const stories = [
+	'Default',
+	'Empty',
+	'WithEditAction',
+	'WithEditActionIcon',
+	'WithButtonAction',
+	'ActionsHidden',
+	'WithCustomRender',
+] as const;
 
 for (const name of stories) {
 	test(name, async ({ mount }) => {

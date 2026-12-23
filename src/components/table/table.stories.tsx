@@ -1,3 +1,4 @@
+import { Pencil1Icon } from '@radix-ui/react-icons';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import Table from './table';
@@ -54,6 +55,29 @@ export const WithEditAction: Story = {
 						type: 'link' as const,
 						hrefProp: 'editUrl',
 						label: 'Edit',
+						requiredPermission: 'recipes:update',
+					},
+				],
+			},
+		],
+		data: data.map(item => ({ ...item, editUrl: `/recipes/${item.id}/edit` })),
+		userPermissions: ['recipes:read', 'recipes:update'],
+	},
+};
+
+export const WithEditActionIcon: Story = {
+	args: {
+		columns: [
+			...columns,
+			{
+				key: 'actions',
+				label: 'Actions',
+				actions: [
+					{
+						actionKey: 'edit-link',
+						type: 'link' as const,
+						hrefProp: 'editUrl',
+						label: <Pencil1Icon />,
 						requiredPermission: 'recipes:update',
 					},
 				],
