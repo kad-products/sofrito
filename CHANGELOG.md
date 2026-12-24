@@ -1,3 +1,9 @@
+## [1.15.1](https://github.com/kad-products/sofrito/compare/v1.15.0...v1.15.1) (2026-12-24)
+
+### Bug Fixes
+
+* remove classNameRoot from avatar props ([e194a6f](https://github.com/kad-products/sofrito/commit/e194a6f391321c293a60cce1731aaa30fe13939b))
+
 ## [1.15.0](https://github.com/kad-products/sofrito/compare/v1.14.0...v1.15.0) (2026-12-24)
 
 ### Features
