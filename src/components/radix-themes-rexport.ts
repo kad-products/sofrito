@@ -1,1 +1,1 @@
-export { Badge, Box, Button, type ButtonProps, Flex, Heading, Text } from '@radix-ui/themes';
+export { Badge, Box, Button, type ButtonProps, Flex, Heading, IconButton, Text } from '@radix-ui/themes';
