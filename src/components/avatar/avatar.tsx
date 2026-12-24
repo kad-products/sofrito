@@ -9,16 +9,16 @@ export type User = {
 	avatarUrl?: string;
 };
 
-export default function Avatar({ user, classNameRoot }: { user?: User; classNameRoot: string }): React.ReactNode {
+export default function Avatar({ user }: { user?: User }): React.ReactNode {
 	if (!user) {
 		return (
-			<RadixAvatar.Root className={classNames(styleClasses.avatarRoot, 'sofrito-avatar', classNameRoot)}>
+			<RadixAvatar.Root className={classNames(styleClasses.avatarRoot, 'sofrito-avatar')}>
 				<AvatarIcon className={classNames(styleClasses.avatarNoUser, 'sofrito-avatar-no-user')} />
 			</RadixAvatar.Root>
 		);
 	}
 	return (
-		<RadixAvatar.Root className={classNames(styleClasses.avatarRoot, 'sofrito-avatar', classNameRoot)}>
+		<RadixAvatar.Root className={classNames(styleClasses.avatarRoot, 'sofrito-avatar')}>
 			{user.avatarUrl && (
 				<RadixAvatar.Image
 					className={classNames(styleClasses.avatarImage, 'sofrito-avatar-image')}
