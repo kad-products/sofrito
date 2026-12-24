@@ -1,3 +1,13 @@
+## [1.15.0](https://github.com/kad-products/sofrito/compare/v1.14.0...v1.15.0) (2026-12-24)
+
+### Features
+
+* export react icons rss icon and the iconbutton ([b557763](https://github.com/kad-products/sofrito/commit/b5577632d458e2bc8c83ddff583012d5b1c22777))
+
+### Bug Fixes
+
+* avatar styling to fill its parent ([67141c9](https://github.com/kad-products/sofrito/commit/67141c9e98ca7744caa9295ea66f238f50400422))
+
 ## [1.14.0](https://github.com/kad-products/sofrito/compare/v1.13.1...v1.14.0) (2026-12-23)
 
 ### Features
