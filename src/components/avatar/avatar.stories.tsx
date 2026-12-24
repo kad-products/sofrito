@@ -6,9 +6,6 @@ const meta: Meta<typeof Avatar> = {
 	parameters: {
 		layout: 'centered',
 	},
-	args: {
-		classNameRoot: '',
-	},
 };
 
 export default meta;
