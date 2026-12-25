@@ -1,6 +1,7 @@
 import '@radix-ui/themes/styles.css';
 import './styles/global.css';
 import Avatar from './components/avatar/avatar';
+import Callout from './components/callout/callout';
 import Card from './components/card/card';
 import Dialog from './components/dialog/dialog';
 import * as FormInput from './components/form-input';
@@ -34,6 +35,7 @@ export {
 	Badge,
 	Box,
 	Button,
+	Callout,
 	Card,
 	Dialog,
 	DropdownMenu,

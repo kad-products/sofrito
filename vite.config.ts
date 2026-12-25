@@ -31,7 +31,7 @@ export default defineConfig({
 		modules: {
 			// import styles from './Button.module.css' -> styles.rootButton
 			localsConvention: 'camelCaseOnly',
-			generateScopedName: 'ds-[name]__[local]___[hash:base64:5]',
+			generateScopedName: 'sfto-[name]__[local]___[hash:base64:5]',
 		},
 	},
 	build: {
