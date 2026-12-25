@@ -1,3 +1,9 @@
+## [1.16.0](https://github.com/kad-products/sofrito/compare/v1.15.1...v1.16.0) (2026-12-25)
+
+### Features
+
+* add callout component and fix avatar again ([c2f9718](https://github.com/kad-products/sofrito/commit/c2f97185304d9903ba532743fa8e10c332cdd592))
+
 ## [1.15.1](https://github.com/kad-products/sofrito/compare/v1.15.0...v1.15.1) (2026-12-24)
 
 ### Bug Fixes
